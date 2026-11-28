@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-spacing="standard">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A website that adapts to the people who use it: adjustable text, color and spacing, clear forms, several ways to get in touch, and the design choices behind them.">
+  <meta name="keywords" content="accessibility, inclusive design, web design, overlooked users">
+  <title>Designed for those often overlooked</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%232b6cb0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="web.css">
+  <script src="web.js" defer></script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div id="ruler" hidden aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="wrap">
+
+      <div class="topbar">
+        <a class="brand" href="#top" id="top">
+          <span>Within Reach</span>
+        </a>
+
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#fit">Adjust this page</a></li>
+            <li><a href="#who">Who it's for</a></li>
+            <li><a href="#table">At a glance</a></li>
+            <li><a href="#forms">Sign up</a></li>
+            <li><a href="#checklist-title">Your experience</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1>Designed for those often overlooked.</h1>
+          <p class="intro" id="intro">Most websites are built for one kind of person on one kind of day: sharp eyes, a fast connection, two free hands and plenty of patience. Almost nobody fits that description all the time. Adjust anything in the panel below and the whole page changes with it.</p>
+        </div>
+
+        <section class="panel" id="fit" aria-labelledby="fit-title">
+          <h2 id="fit-title">Make this page fit you</h2>
+          <p class="sub">Your choices stay on this device.</p>
+
+          <div class="group">
+            <div class="size-head">
+              <label for="size">Text size</label>
+              <output id="size-out" for="size" aria-live="polite">100%</output>
+            </div>
+            <input type="range" id="size" name="size" min="100" max="160" step="10" value="100">
+            <div class="scale-hint">
+              <span>Standard</span>
+              <span>Largest</span>
+            </div>
+          </div>
+
+          <fieldset class="group">
+            <legend>Colors</legend>
+            <div class="seg">
+              <div class="opt">
+                <input type="radio" name="theme" id="t-light" value="light" checked>
+                <label for="t-light">Light</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="theme" id="t-dark" value="dark">
+                <label for="t-dark">Dark</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="theme" id="t-contrast" value="contrast">
+                <label for="t-contrast">High contrast</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="group">
+            <label class="switch" for="roomy">
+              <input type="checkbox" id="roomy" name="roomy">
+              <span>Roomier spacing <span class="hint-text">Wider letters, words and lines. Helpful for dyslexia and tired eyes.</span></span>
+            </label>
+            <label class="switch" for="ruler-toggle">
+              <input type="checkbox" id="ruler-toggle" name="ruler">
+              <span>Reading guide <span class="hint-text">Dims everything except one line. It follows your finger, pointer or keyboard focus.</span></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" id="listen">Listen to the introduction</button>
+            <button type="button" class="btn secondary" id="reset">Reset all</button>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="block" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <h2 id="who-title">Who we design for</h2>
+        <p class="lead">Overlooked doesn't mean rare. <em>It means the design never asked.</em> Here is who we think about, and what the site does about it.</p>
+
+        <dl class="needs">
+          <div class="need">
+            <dt>Someone with low vision</dt>
+            <dd>Text grows to <strong>160%</strong> using the control above, and the layout still holds at 200% browser zoom. Color is never the only signal, and contrast stays high enough to read in sunlight.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone who uses a screen reader</dt>
+            <dd>Headings, landmarks and labels say what things are before anyone has to guess. Every image either has a description or is marked as decoration.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone with a tremor, or only one free hand</dt>
+            <dd>Buttons are at least <strong>44 pixels</strong> tall and spaced apart. Nothing needs a drag, a pinch or a double tap.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone with dyslexia</dt>
+            <dd>Text stays left-aligned in short lines, in a typeface made to keep similar letters distinct. One switch loosens the spacing.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone on a slow connection or a small data plan</dt>
+            <dd>Words load first. The page works without heavy images, video or scripts, and nothing important hides inside a picture.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone who is deaf or hard of hearing</dt>
+            <dd>Anything with sound has a written version. Phone is never the only way to reach us.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone reading in a second language</dt>
+            <dd>Short sentences, common words, and no idioms that need explaining. Buttons say exactly what they do.</dd>
+          </div>
+          <div class="need">
+            <dt>Someone who is tired, stressed or distracted</dt>
+            <dd>One task per screen, clear next steps, and errors that explain how to fix them. That helps everyone, on every bad day.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="table" aria-labelledby="table-title">
+      <div class="wrap">
+        <h2 id="table-title">Needs at a glance</h2>
+        <p class="lead">Many of these choices follow the <abbr title="Web Content Accessibility Guidelines">WCAG</abbr>, the international standard for accessible websites. <mark>Each row links to the part of this page where you can try it.</mark></p>
+
+        <div class="table-wrap">
+          <table class="glance">
+            <caption>Common barriers and how this site responds</caption>
+            <thead>
+              <tr>
+                <th scope="col">Who</th>
+                <th scope="col">Barrier</th>
+                <th scope="col">What the design does</th>
+                <th scope="col">Try it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><img src="images/who-low-vision.png" alt="" class="who-icon" width="24" height="24"> Low vision</th>
+                <td>Small, faint text</td>
+                <td>Adjustable text size and a high-contrast option</td>
+                <td><a href="#fit">Adjust this page</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="images/who-screen-reader.png" alt="" class="who-icon" width="24" height="24"> Screen reader user</th>
+                <td>Unlabeled controls and images</td>
+                <td>Labels, headings, landmarks and <code>alt</code> text</td>
+                <td><a href="#forms">Sign up</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="images/who-hand-movement.png" alt="" class="who-icon" width="24" height="24"> Limited hand movement</th>
+                <td>Tiny buttons</td>
+                <td>Large buttons that work with a keyboard</td>
+                <td><a href="#checklist-title">Checklist</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="images/who-deaf.png" alt="" class="who-icon" width="24" height="24"> Deaf or hard of hearing</th>
+                <td>Audio with no text</td>
+                <td>Captions, transcripts and more than one way to get in touch</td>
+                <td><a href="#contact">Reach us your way</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="images/who-slow-connection.png" alt="" class="who-icon" width="24" height="24"> Slow connection</th>
+                <td>Heavy files</td>
+                <td>Text loads first, with no heavy files</td>
+                <td><a href="#who">Who it's for</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><img src="images/who-second-language.png" alt="" class="who-icon" width="24" height="24"> Second-language reader</th>
+                <td>Idioms and long sentences</td>
+                <td>Plain words and specific button names</td>
+                <td><a href="#habits">How we build</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="forms" aria-labelledby="forms-title">
+      <div class="wrap">
+        <h2 id="forms-title">Sign up for updates</h2>
+        <p class="lead">Choose the version that works best for you and submit your email.</p>
+
+        <div class="compare">
+
+          <div class="specimen common">
+            <h3>A common version</h3>
+            <form id="form-common" action="#" method="post">
+              <input type="email" id="c-email" name="email" placeholder="Email" aria-label="Email address" autocomplete="email" required>
+              <button type="submit">Go</button>
+            </form>
+          </div>
+ 
+          <div class="specimen good">
+            <h3>A considered version</h3>
+            <form id="form-good" action="#" method="post">
+              <label class="field-label" for="g-email">Email address</label>
+              <p class="hint" id="g-hint">We send one update a month. You can stop at any time.</p>
+              <input type="email" id="g-email" name="email" autocomplete="email" aria-describedby="g-hint g-error" required>
+
+              <p class="msg error" id="g-error" role="alert" hidden>
+                <span class="msg-icon" aria-hidden="true">&#9888;</span>
+                <span>Enter your email address, like name@example.com.</span>
+              </p>
+
+              <p class="msg ok" id="g-ok" role="status" hidden>
+                <span class="msg-icon" aria-hidden="true">&#10003;</span>
+                <span>Thanks. Check your inbox to confirm.</span>
+              </p>
+
+              <button type="submit" class="btn">Send me updates</button>
+            </form>
+          </div>
+ 
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="habits" aria-labelledby="habits-title">
+      <div class="wrap">
+        <h2 id="habits-title">How we build</h2>
+
+        <div class="habits">
+          <article>
+            <h3>Offer choices instead of guessing</h3>
+            <p>Nobody can tell from the outside what someone needs. Let people change <strong>size</strong>, <strong>color</strong> and <strong>spacing</strong>, and remember what they chose.</p>
+          </article>
+          <article>
+            <h3>Use more than one signal</h3>
+            <p>Pair color with words and shapes. Pair sound with captions. If one channel fails for someone, another still gets the message through.</p>
+          </article>
+          <article>
+            <h3>Make every action reachable</h3>
+            <p>Keyboard, touch, voice and switch devices all need a way in. Show where focus is at all times.</p>
+          </article>
+          <article>
+            <h3>Write for the tired reader</h3>
+            <p>Use short sentences and plain words. Name buttons for what they do: &ldquo;Send me updates,&rdquo; not &ldquo;Submit.&rdquo;</p>
+          </article>
+          <article>
+            <h3>Test with the people you're designing for</h3>
+            <p>Automated checks catch only part of the problem. The rest shows up when someone who relies on these features tries to finish a <em>real</em> task.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="checklist-section" aria-labelledby="checklist-title">
+      <div class="wrap">
+        <h2 id="checklist-title">Your experience is our team's knowledge</h2>
+        <p class="lead">Tell us how the site works for you. Your feedback helps us improve.</p>
+
+        <div class="progress-wrap">
+          <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+          <p id="progress-text" role="status" aria-live="polite">0 of 8 done</p>
+        </div>
+
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" name="check-1"><span>We ensure every image has a description, or is marked as decoration.</span></label></li>
+          <li><label><input type="checkbox" name="check-2"><span>The whole site works with a keyboard, and you always know where you are.</span></label></li>
+          <li><label><input type="checkbox" name="check-3"><span>Text stays readable when you zoom in, with no sideways scrolling.</span></label></li>
+          <li><label><input type="checkbox" name="check-4"><span>Text and background are easy to tell apart in any light.</span></label></li>
+          <li><label><input type="checkbox" name="check-5"><span>Color is never the only way we share information.</span></label></li>
+          <li><label><input type="checkbox" name="check-6"><span>Forms are easy to fill out, and mistakes are explained clearly.</span></label></li>
+          <li><label><input type="checkbox" name="check-7"><span>Buttons and links are large enough to tap or click comfortably.</span></label></li>
+          <li><label><input type="checkbox" name="check-8"><span>People who use assistive technology have finished a real task here.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <h2 id="resources-title">Learn more</h2>
+        <p class="lead">Guides from people who work on accessibility every day.</p>
+
+        <ul class="links">
+          <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">W3C Web Accessibility Initiative: introduction to web accessibility</a></li>
+          <li><a href="https://webaim.org">WebAIM: articles, guidelines and a color contrast checker</a></li>
+          <li><a href="https://www.a11yproject.com">The A11y Project: community-made accessibility guides</a></li>
+          <li><a href="https://inclusive.microsoft.design">Microsoft Inclusive Design: principles and toolkit</a></li>
+          <li><a href="https://uxua.arizona.edu/learn-ux/inclusive-design-accessibility">University of Arizona: inclusive design and accessibility</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Reach us on your own way</h2>
+        <p class="lead">Pick the channel that suits you best. It all reaches the same people.</p>
+
+        <dl class="needs">
+          <div class="need">
+            <dt>Call</dt>
+            <dd><a href="tel:09549848045">09549848045</a>, weekdays 9 to 5. Tell us if you'd like us to slow down or repeat anything.</dd>
+          </div>
+          <div class="need">
+            <dt>Texting</dt>
+            <dd><a href="tel:09549848045">09549848045</a>. We reply within one working day, in English.</dd>
+          </div>
+          <div class="need">
+            <dt>Email</dt>
+            <dd><a href="mailto:polnewnga@gmail.com">polnewnga@gmail.com</a>. Write your message and we'll get back to you.</dd>
+          </div>
+          <div class="need">
+            <dt>Another format</dt>
+            <dd>Ask for large print, audio or plain-text versions of anything on this site.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Designed for those often overlooked.</strong></p>
+      <p>Every control on this page works with a keyboard. Try Tab, Shift and Tab, Space and the arrow keys.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
