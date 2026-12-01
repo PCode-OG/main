@@ -1,0 +1,3 @@
+This website is all about providing convenience to users of all types. Even if you are visually impaired, have trouble hearing, have a special condition or even just a normal person, you can browse this website!
+This website explores the different features that could help improve user experience for everyone using a website. Just please add your feedback through the email and we will improve i based on however you'd like to improve it!
+Check out every settings in the website that could be more convenient or comfortable for you when it comes to the theme color, fonts, font sizes and even a reading guide to help you focus.
